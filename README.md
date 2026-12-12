@@ -10,7 +10,7 @@ who asked for what; HolyArrs finds and downloads it.
    account.
 2. In Silo, open **Admin > Plugins** and install **HolyArrs Requests**. To
    install by hand, download the `plugin-<os>-<arch>` file that matches your
-   server from the [latest release](https://github.com/roormonger/silo-holyarr/releases/latest)
+   server from the [latest release](https://github.com/roormonger/holyarrs-requests/releases/latest)
    and use **Install from a file**.
 3. In Silo's request settings, under **Servers**, choose **Add server**, pick
    HolyArrs, enter its address (such as `http://192.168.1.10:6262`) and the API

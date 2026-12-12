@@ -1,4 +1,4 @@
-module github.com/roormonger/silo-holyarr
+module github.com/roormonger/holyarrs-requests
 
 go 1.26.4
 

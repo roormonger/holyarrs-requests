@@ -1,4 +1,4 @@
-// Command silo-holyarr is a Silo request router plugin that sends
+// Command holyarrs-requests is a Silo request router plugin that sends
 // media requests to HolyArrs.
 package main
 

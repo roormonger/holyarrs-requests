@@ -69,28 +69,28 @@
           }
         ]
       },
-      "repo_url": "https://github.com/roormonger/silo-holyarr",
-      "checksums_url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.1/checksums.txt",
-      "bundle_url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.1/plugin.sigstore.json",
+      "repo_url": "https://github.com/roormonger/holyarrs-requests",
+      "checksums_url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/checksums.txt",
+      "bundle_url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/plugin.sigstore.json",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.1/plugin-darwin-arm64",
+          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/plugin-darwin-arm64",
           "checksum": "b4d1976ba218902b791d41240f131fc76c64d27f8973d8c07de08aa54f4f2324"
         },
         "freebsd/amd64": {
-          "url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.1/plugin-freebsd-amd64",
+          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/plugin-freebsd-amd64",
           "checksum": "4d1f3dbdf14ff9af8978764bb301044fe5c2956dc8033e85160e7b36b106e645"
         },
         "freebsd/arm64": {
-          "url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.1/plugin-freebsd-arm64",
+          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/plugin-freebsd-arm64",
           "checksum": "b55193234a997692b3e3b45024ae043ab749c48acc2acadc10dc120e70a938c4"
         },
         "linux/amd64": {
-          "url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.1/plugin-linux-amd64",
+          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/plugin-linux-amd64",
           "checksum": "ad215b19a2cd24b636f0ed44f0843044234ed0ab7e9097c401b9182a5fe38c22"
         },
         "linux/arm64": {
-          "url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.1/plugin-linux-arm64",
+          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/plugin-linux-arm64",
           "checksum": "b6fdfc07ab7c76b18d6bc8774b93e0cb82a3cf46cd83055923577952d918945f"
         }
       },

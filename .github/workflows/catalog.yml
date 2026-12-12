@@ -2,7 +2,7 @@ name: Catalog
 
 # Keeps catalog.json, the plugin repository index that Silo servers read, in
 # step with the newest release. Add this URL under Silo's plugin repositories:
-# https://raw.githubusercontent.com/roormonger/silo-holyarr/main/catalog.json
+# https://raw.githubusercontent.com/roormonger/holyarrs-requests/main/catalog.json
 on:
   workflow_run:
     workflows: [Release]
