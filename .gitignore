@@ -1,0 +1,13 @@
+plugin
+plugin-*
+dist/
+*.exe
+go.work
+go.work.sum
+.env
+.env.*
+*.log
+.claude/
+.idea/
+.vscode/
+.DS_Store

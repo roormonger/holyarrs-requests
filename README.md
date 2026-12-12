@@ -1,0 +1,48 @@
+# HolyArrs plugin for Silo
+
+Adds requests to [Silo](https://github.com/Silo-Server/silo-server) by sending
+them to [HolyArrs](https://github.com/HolyArrs/HolyArrs). Silo keeps track of
+who asked for what; HolyArrs finds and downloads it.
+
+## Install
+
+1. In HolyArrs, go to **Settings > API** and make an API key with the owner
+   account.
+2. In Silo, open **Admin > Plugins** and install **HolyArrs Requests**. To
+   install by hand, download the `plugin-<os>-<arch>` file that matches your
+   server from the [latest release](https://github.com/roormonger/silo-holyarr/releases/latest)
+   and use **Install from a file**.
+3. In Silo's request settings, under **Servers**, choose **Add server**, pick
+   HolyArrs, enter its address (such as `http://192.168.1.10:6262`) and the API
+   key, then press **Test** and save.
+
+The address must be reachable from the Silo server. If Silo runs in Docker,
+`localhost` means the Silo container, so use the machine's IP address or the
+HolyArrs container name.
+
+HolyArrs needs a movie library folder and a show library folder set up,
+otherwise it refuses requests.
+
+## What it does
+
+- Sends approved movie and series requests, including single seasons.
+- Approves them in HolyArrs too, so nobody has to approve twice. The approval
+  note says who asked in Silo.
+- Reports download progress and completion back to Silo.
+- Turn on **Also request 4K copies** on the server to allow 4K requests.
+
+In HolyArrs, every request belongs to the owner of the API key.
+
+## Development
+
+Needs Go 1.26 or newer.
+
+```sh
+go vet ./...
+go test ./...
+go build -trimpath -o plugin .
+```
+
+Releases are cut by pushing a `v<version>` tag; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Licensed under the [MIT License](LICENSE).

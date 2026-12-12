@@ -1,0 +1,69 @@
+{
+  "plugin_id": "roormonger.holyarr",
+  "version": "0.1.0",
+  "checksum": "__CHECKSUM__",
+  "silo_api_version": "v1",
+  "presentation": {
+    "display_name": "HolyArrs Requests",
+    "summary": "Send Silo movie and series requests to HolyArrs.",
+    "description_markdown": "Routes approved Silo requests to a HolyArrs server, approves them there, and reports download progress back to Silo. Supports whole series or single seasons and optional 4K copies.",
+    "setup_markdown": "Create an API key in HolyArrs under **Settings > API**. Then, in Silo's request settings under **Servers**, add a HolyArrs server with its address and that key. HolyArrs needs a movie and a show library folder.",
+    "homepage_url": "https://github.com/HolyArrs/HolyArrs",
+    "source_url": "https://github.com/roormonger/silo-holyarr",
+    "support_url": "https://github.com/roormonger/silo-holyarr/issues",
+    "changelog_url": "https://github.com/roormonger/silo-holyarr/releases",
+    "publisher_name": "roormonger",
+    "publisher_url": "https://github.com/roormonger",
+    "license_spdx": "MIT"
+  },
+  "supported_platforms": [
+    {
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "os": "freebsd",
+      "arch": "amd64"
+    },
+    {
+      "os": "freebsd",
+      "arch": "arm64"
+    },
+    {
+      "os": "linux",
+      "arch": "amd64"
+    },
+    {
+      "os": "linux",
+      "arch": "arm64"
+    }
+  ],
+  "capabilities": [
+    {
+      "type": "request_router.v1",
+      "id": "holyarrs",
+      "display_name": "HolyArrs",
+      "description": "Sends Silo movie and series requests to HolyArrs.",
+      "request_router": {
+        "supports_seasons": true,
+        "reports_download_progress": true
+      },
+      "config_schema": [
+        {
+          "key": "connection",
+          "title": "HolyArrs",
+          "json_schema": "{\"type\":\"object\",\"properties\":{\"supports_4k\":{\"type\":\"boolean\"}}}",
+          "admin_form": {
+            "fields": [
+              {
+                "key": "supports_4k",
+                "label": "Also request 4K copies",
+                "control": "ADMIN_FORM_CONTROL_SWITCH"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
