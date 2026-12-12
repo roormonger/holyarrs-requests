@@ -28,6 +28,7 @@ jobs:
       - name: Write catalog.json
         env:
           TAG: ${{ inputs.tag || github.event.workflow_run.head_branch }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/update_catalog.py "$GITHUB_REPOSITORY" "$TAG"
 
       - name: Commit the change
