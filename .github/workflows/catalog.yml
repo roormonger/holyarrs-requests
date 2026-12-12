@@ -1,0 +1,42 @@
+name: Catalog
+
+# Keeps catalog.json, the plugin repository index that Silo servers read, in
+# step with the newest release. Add this URL under Silo's plugin repositories:
+# https://raw.githubusercontent.com/roormonger/silo-holyarr/main/catalog.json
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, such as v0.1.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  catalog:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Write catalog.json
+        env:
+          TAG: ${{ inputs.tag || github.event.workflow_run.head_branch }}
+        run: python3 .github/scripts/update_catalog.py "$GITHUB_REPOSITORY" "$TAG"
+
+      - name: Commit the change
+        env:
+          TAG: ${{ inputs.tag || github.event.workflow_run.head_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: publish $TAG to the plugin catalog"
+          git push origin main

@@ -1,0 +1,101 @@
+{
+  "plugins": [
+    {
+      "manifest": {
+        "plugin_id": "roormonger.holyarr",
+        "version": "0.1.0",
+        "silo_api_version": "v1",
+        "presentation": {
+          "display_name": "HolyArrs Requests",
+          "summary": "Send Silo movie and series requests to HolyArrs.",
+          "description_markdown": "Routes approved Silo requests to a HolyArrs server, approves them there, and reports download progress back to Silo. Supports whole series or single seasons and optional 4K copies.",
+          "setup_markdown": "Create an API key in HolyArrs under **Settings > API**. Then, in Silo's request settings under **Servers**, add a HolyArrs server with its address and that key. HolyArrs needs a movie and a show library folder.",
+          "homepage_url": "https://github.com/HolyArrs/HolyArrs",
+          "source_url": "https://github.com/roormonger/silo-holyarr",
+          "support_url": "https://github.com/roormonger/silo-holyarr/issues",
+          "changelog_url": "https://github.com/roormonger/silo-holyarr/releases",
+          "publisher_name": "roormonger",
+          "publisher_url": "https://github.com/roormonger",
+          "license_spdx": "MIT"
+        },
+        "supported_platforms": [
+          {
+            "os": "darwin",
+            "arch": "arm64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "amd64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "arm64"
+          },
+          {
+            "os": "linux",
+            "arch": "amd64"
+          },
+          {
+            "os": "linux",
+            "arch": "arm64"
+          }
+        ],
+        "capabilities": [
+          {
+            "type": "request_router.v1",
+            "id": "holyarrs",
+            "display_name": "HolyArrs",
+            "description": "Sends Silo movie and series requests to HolyArrs.",
+            "request_router": {
+              "supports_seasons": true,
+              "reports_download_progress": true
+            },
+            "config_schema": [
+              {
+                "key": "connection",
+                "title": "HolyArrs",
+                "json_schema": "{\"type\":\"object\",\"properties\":{\"supports_4k\":{\"type\":\"boolean\"}}}",
+                "admin_form": {
+                  "fields": [
+                    {
+                      "key": "supports_4k",
+                      "label": "Also request 4K copies",
+                      "control": "ADMIN_FORM_CONTROL_SWITCH"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "repo_url": "https://github.com/roormonger/silo-holyarr",
+      "checksums_url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.0/checksums.txt",
+      "bundle_url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.0/plugin.sigstore.json",
+      "binaries": {
+        "darwin/arm64": {
+          "url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.0/plugin-darwin-arm64",
+          "checksum": "af8bfa31cfe242a5c68a5ae70b4d96fb9ce9ec6ed02b2edb2813f6640473bc81"
+        },
+        "freebsd/amd64": {
+          "url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.0/plugin-freebsd-amd64",
+          "checksum": "6a1d88a6182d1f576a5c66ef11c3120e733b957cfbcdfef76b6006fd97b976c3"
+        },
+        "freebsd/arm64": {
+          "url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.0/plugin-freebsd-arm64",
+          "checksum": "9af277fa597faf0f3e1f02a44633f06fd24295e40b35b3be6c2564e6198cec54"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.0/plugin-linux-amd64",
+          "checksum": "c43a9b95ce2644006479feb48e6e1e4799e14f2db4ca2e9d757c80f0ec31fd98"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/roormonger/silo-holyarr/releases/download/v0.1.0/plugin-linux-arm64",
+          "checksum": "506dff21fd190a0cf2224da5059dd596bb2d3f933a483d1ecc34465608198f54"
+        }
+      },
+      "tag": "v0.1.0",
+      "source_commit": "fc421aa9e8a817c8d70439be3af6bd2831dbbcff"
+    }
+  ]
+}
