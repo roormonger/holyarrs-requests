@@ -180,17 +180,19 @@ func statusOf(a ask) *pluginv1.TargetStatus {
 	return st
 }
 
+// phases translates HolyArrs download phases into the ones Silo shows.
+var phases = map[string]string{
+	"waiting":           "queued",
+	"downloading":       "downloading",
+	"stalled":           "stalled",
+	"paused":            "paused",
+	"waiting_to_import": "importing",
+	"importing":         "importing",
+	"needs_a_decision":  "import_blocked",
+	"import_refused":    "import_blocked",
+}
+
 func progressOf(d *download) *pluginv1.DownloadProgress {
-	phases := map[string]string{
-		"waiting":           "queued",
-		"downloading":       "downloading",
-		"stalled":           "stalled",
-		"paused":            "paused",
-		"waiting_to_import": "importing",
-		"importing":         "importing",
-		"needs_a_decision":  "import_blocked",
-		"import_refused":    "import_blocked",
-	}
 	p := &pluginv1.DownloadProgress{Phase: phases[d.Phase], Downloads: d.Downloads}
 	if p.Phase == "" {
 		p.Phase = "downloading"
@@ -219,7 +221,7 @@ func (r *router) CheckStatus(ctx context.Context, req *pluginv1.CheckStatusReque
 		if !strings.HasPrefix(t.GetExternalId(), askPrefix) || err != nil || conn == nil {
 			continue
 		}
-		st, err := check(ctx, conn, id)
+		st, err := askStatus(ctx, conn, id)
 		if err != nil {
 			// Leave this target as it is and try again on the next pass.
 			if firstErr == nil {
@@ -237,7 +239,7 @@ func (r *router) CheckStatus(ctx context.Context, req *pluginv1.CheckStatusReque
 	return out, nil
 }
 
-func check(ctx context.Context, conn *pluginv1.RouterConnection, id int64) (*pluginv1.TargetStatus, error) {
+func askStatus(ctx context.Context, conn *pluginv1.RouterConnection, id int64) (*pluginv1.TargetStatus, error) {
 	c, err := newClient(conn.GetBaseUrl(), conn.GetApiKey())
 	if err != nil {
 		return nil, err

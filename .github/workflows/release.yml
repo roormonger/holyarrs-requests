@@ -20,5 +20,7 @@ jobs:
     # Always @main, never a SHA: verifiers pin the signer identity to
     # plugin-release.yml@refs/heads/main.
     uses: Silo-Server/.github/.github/workflows/plugin-release.yml@main
+    with:
+      catalog_repository: Silo-Community/silo-plugins
     secrets:
       dispatch_token: ${{ secrets.SILO_PLUGINS_DISPATCH_TOKEN }}

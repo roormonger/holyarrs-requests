@@ -75,7 +75,7 @@ func newClient(baseURL, apiKey string) (*client, error) {
 	base := strings.TrimRight(strings.TrimSpace(baseURL), "/")
 	u, err := url.Parse(base)
 	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
-		return nil, errors.New("the HolyArrs address must look like http://192.168.1.10:8080")
+		return nil, errors.New("the HolyArrs address must look like http://192.168.1.10:6262")
 	}
 	if strings.TrimSpace(apiKey) == "" {
 		return nil, errors.New("a HolyArrs API key is required")
@@ -135,10 +135,13 @@ func (c *client) do(ctx context.Context, method, path string, in, out any) error
 	return nil
 }
 
+// askEnvelope is how HolyArrs wraps the request it made or changed.
+type askEnvelope struct {
+	Ask ask `json:"ask"`
+}
+
 func (c *client) makeAsk(ctx context.Context, body askBody) (ask, error) {
-	var out struct {
-		Ask ask `json:"ask"`
-	}
+	var out askEnvelope
 	err := c.do(ctx, http.MethodPost, "/api/v1/asks", body, &out)
 	if err == nil && out.Ask.ID == 0 {
 		err = errors.New("HolyArrs accepted the request but did not return it")
@@ -147,9 +150,7 @@ func (c *client) makeAsk(ctx context.Context, body askBody) (ask, error) {
 }
 
 func (c *client) approve(ctx context.Context, id int64, note string) (ask, error) {
-	var out struct {
-		Ask ask `json:"ask"`
-	}
+	var out askEnvelope
 	err := c.do(ctx, http.MethodPost, fmt.Sprintf("/api/v1/asks/%d/approve", id), map[string]string{"note": note}, &out)
 	return out.Ask, err
 }

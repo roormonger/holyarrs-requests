@@ -1,13 +1,6 @@
 plugin
 plugin-*
-dist/
 *.exe
+dist/
 go.work
 go.work.sum
-.env
-.env.*
-*.log
-.claude/
-.idea/
-.vscode/
-.DS_Store
