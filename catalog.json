@@ -3,7 +3,7 @@
     {
       "manifest": {
         "plugin_id": "roormonger.holyarr",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "silo_api_version": "v1",
         "presentation": {
           "display_name": "HolyArrs Requests",
@@ -11,9 +11,9 @@
           "description_markdown": "Routes approved Silo requests to a HolyArrs server, approves them there, and reports download progress back to Silo. Supports whole series or single seasons and optional 4K copies.",
           "setup_markdown": "Create an API key in HolyArrs under **Settings > API**. Then, in Silo's request settings under **Servers**, add a HolyArrs server with its address and that key. HolyArrs needs a movie and a show library folder.",
           "homepage_url": "https://github.com/HolyArrs/HolyArrs",
-          "source_url": "https://github.com/roormonger/silo-holyarr",
-          "support_url": "https://github.com/roormonger/silo-holyarr/issues",
-          "changelog_url": "https://github.com/roormonger/silo-holyarr/releases",
+          "source_url": "https://github.com/roormonger/holyarrs-requests",
+          "support_url": "https://github.com/roormonger/holyarrs-requests/issues",
+          "changelog_url": "https://github.com/roormonger/holyarrs-requests/releases",
           "publisher_name": "roormonger",
           "publisher_url": "https://github.com/roormonger",
           "license_spdx": "MIT"
@@ -70,32 +70,32 @@
         ]
       },
       "repo_url": "https://github.com/roormonger/holyarrs-requests",
-      "checksums_url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/checksums.txt",
-      "bundle_url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/plugin.sigstore.json",
+      "checksums_url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.2/checksums.txt",
+      "bundle_url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.2/plugin.sigstore.json",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/plugin-darwin-arm64",
-          "checksum": "b4d1976ba218902b791d41240f131fc76c64d27f8973d8c07de08aa54f4f2324"
+          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.2/plugin-darwin-arm64",
+          "checksum": "c9a6a96c97f67e5e5119d2719ecab6d979a043553acb709ff6d7860d4efe70b7"
         },
         "freebsd/amd64": {
-          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/plugin-freebsd-amd64",
-          "checksum": "4d1f3dbdf14ff9af8978764bb301044fe5c2956dc8033e85160e7b36b106e645"
+          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.2/plugin-freebsd-amd64",
+          "checksum": "f2fc1655c2d541ba1cfd41b7a159351a19f16b4e4f285c4dfdf38b6542bf1c9f"
         },
         "freebsd/arm64": {
-          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/plugin-freebsd-arm64",
-          "checksum": "b55193234a997692b3e3b45024ae043ab749c48acc2acadc10dc120e70a938c4"
+          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.2/plugin-freebsd-arm64",
+          "checksum": "fcaa39fb1d1bc392943e467e79a2ca345cf0cd843c4908ac32a6e5bb4653b167"
         },
         "linux/amd64": {
-          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/plugin-linux-amd64",
-          "checksum": "ad215b19a2cd24b636f0ed44f0843044234ed0ab7e9097c401b9182a5fe38c22"
+          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.2/plugin-linux-amd64",
+          "checksum": "a3d3a9a9e28fac3292f19e06d26de66bf5bde28a62ec63a40de86cc9d258d9d3"
         },
         "linux/arm64": {
-          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.1/plugin-linux-arm64",
-          "checksum": "b6fdfc07ab7c76b18d6bc8774b93e0cb82a3cf46cd83055923577952d918945f"
+          "url": "https://github.com/roormonger/holyarrs-requests/releases/download/v0.1.2/plugin-linux-arm64",
+          "checksum": "11498b90ea7b8c018dbbaee4d7c226471d21a52d9f33dc81b52cca7544f4f8da"
         }
       },
-      "tag": "v0.1.1",
-      "source_commit": "82fce0502f60f1fc35398479ef776e465385aa6c"
+      "tag": "v0.1.2",
+      "source_commit": "dcfbf2a095dae0cdec8da43365d53da4160fef7a"
     }
   ]
 }
