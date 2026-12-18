@@ -47,7 +47,8 @@ Silo username of the requester.
 
 ## Support
 
-[Open an issue](https://github.com/roormonger/holyarrs-requests/issues).
+[Open an issue](https://github.com/roormonger/holyarrs-requests/issues), or email
+<chief@regularsizechief.com>.
 Maintained by [roormonger](https://github.com/roormonger).
 
 ## Development
